@@ -14,7 +14,7 @@ Boot off of the flash drive.
 
 Login with root and no password.
 
-Install onto the harddrive.
+Install onto the hard drive.
 
     system install [HARD_DRIVE]
 
