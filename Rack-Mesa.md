@@ -25,9 +25,14 @@ Use sysrc to allow Quagga (routing daemon manager) to run.
     sysrc quagga_enable="yes"
     service quagga start
 
-Now you can use the router cli.
+Now you can use the router CLI.
 
     cli
+
+After using the CLI you will want to save your configurations in order to survive a reboot. The config save command will save everything in /etc and /usr/local/etc.
+
+    config save
+
 
 #Setting up ISC-DHCP
 The BSD router should have isc-dhcpd by default. The configuration can be found at /usr/local/etc/dhcpd.conf. First, enable isc-dhcpd with sysrc.
@@ -42,9 +47,6 @@ Now you can configure DHCP. Here is a sample configuration for a 10.0.0.0/24 net
 
             option domain-name              "rackmesa.boi";
             option domain-name-servers       10.0.0.20;
-
-            option time-offset              -18000;     # Eastern Standard Time
-
 	    range 10.0.0.20 10.0.0.254;
     }
 
