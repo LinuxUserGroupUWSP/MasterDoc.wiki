@@ -29,6 +29,25 @@ Now you can use the router cli.
 
     cli
 
+#Setting up ISC-DHCP
+The BSD router should have isc-dhcpd by default. The configuration can be found at /usr/local/etc/dhcpd.conf. First, enable isc-dhcpd with sysrc.
+
+    sysrc isc-dhcpd_enable="yes"
+
+Now you can configure DHCP. Here is a sample configuration for a 10.0.0.0/24 network.
+
+    subnet 10.0.0.0 netmask 255.255.255.0 {
+            option routers                  10.0.0.1;
+            option subnet-mask              255.255.255.0;
+
+            option domain-name              "rackmesa.boi";
+            option domain-name-servers       10.0.0.20;
+
+            option time-offset              -18000;     # Eastern Standard Time
+
+	    range 10.0.0.20 10.0.0.254;
+    }
+
 #ApacheDS
     wget http://supergsego.com/apache//directory/apacheds/dist/2.0.0-M23/apacheds-2.0.0-M23-x86_64.rpm
 
