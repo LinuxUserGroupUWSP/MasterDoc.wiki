@@ -46,7 +46,7 @@ Now you can configure DHCP. Here is a sample configuration for a 10.0.0.0/24 net
             option subnet-mask              255.255.255.0;
 
             option domain-name              "rackmesa.boi";
-            option domain-name-servers       10.0.0.20;
+            option domain-name-servers       10.0.0.2;
 	    range 10.0.0.20 10.0.0.254;
     }
 
@@ -89,8 +89,8 @@ Example /var/named/rackmesa.boi.zone file
     1W      ; expiry
     1D )    ; minimum
     @                    IN NS             sk83r.rackmesa.boi.
-    @                    IN A              10.0.0.20
-    sk83r                IN A              10.0.0.20
+    @                    IN A              10.0.0.2
+    sk83r                IN A              10.0.0.2
 
 
 Example /var/named/0.0.10.rev file
@@ -103,7 +103,7 @@ Example /var/named/0.0.10.rev file
     1W      ; expiry
     1D)     ; minimum
     @                IN NS           sk83r.rackmesa.boi.
-    20               IN PTR          sk83r.rackmesa.boi.
+    2                IN PTR          sk83r.rackmesa.boi.
 
 
 
