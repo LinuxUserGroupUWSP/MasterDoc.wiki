@@ -37,7 +37,7 @@ After using the CLI you will want to save your configurations in order to surviv
 #Setting up ISC-DHCP
 The BSD router should have isc-dhcpd by default. The configuration can be found at /usr/local/etc/dhcpd.conf. First, enable isc-dhcpd with sysrc.
 
-    sysrc isc-dhcpd_enable="yes"
+    sysrc dhcpd_enable="yes"
 
 Now you can configure DHCP. Here is a sample configuration for a 10.0.0.0/24 network.
 
